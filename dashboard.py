@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import numpy as np
-
+import os
 # Page configuration
 st.set_page_config(
     page_title="SDG Partnership Analytics",
@@ -18,7 +18,7 @@ class PartnershipDashboard:
     def load_real_data(self):
         """Load real UN SDG and World Bank data"""
         # Load UN SDG data
-        self.df_sdg = pd.read_csv('data\\raw\\un_sdg17_data.csv', encoding='utf-8')
+        self.df_sdg = pd.read_csv('data/raw/un_sdg17_data.csv', encoding='utf-8')
         # Clean and prepare UN SDG data (e.g., remove rows with missing Value)
         self.df_sdg = self.df_sdg.dropna(subset=['Value']).copy()
         self.df_sdg['year'] = self.df_sdg['TimePeriod']  # Map TimePeriod to year for consistency
